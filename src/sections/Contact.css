@@ -1,0 +1,16 @@
+.form{ display:grid; grid-template-columns: repeat(2,1fr); gap:10px; }
+.form label{ display:flex; flex-direction:column; gap:6px; font-weight:600; }
+.form label.full{ grid-column: span 2; }
+input, textarea{
+  border: var(--border); border-radius: 12px; padding: 10px 12px; background: var(--paper); color: var(--text);
+  box-shadow: var(--shadow); transition: var(--trans);
+}
+input:focus-visible, textarea:focus-visible{ outline: none; box-shadow: var(--ring); }
+
+/* two-column layout for contact */
+/* compact form for bento span-3 */
+.form.compact{ grid-template-columns: 1fr 1fr; }
+@media (max-width: 600px){ .form.compact{ grid-template-columns: 1fr; } }
+.avail{ margin: 8px 0 0; padding-left: 16px; }
+.avail li{ margin: 4px 0; }
+

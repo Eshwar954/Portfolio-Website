@@ -1,0 +1,40 @@
+.parallax-scene{
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden;
+  /* Flat 2D background grid */
+  background:
+    linear-gradient(0deg, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(1200px 800px at 12% 20%, color-mix(in oklab, var(--accent) 10%, transparent), transparent),
+    radial-gradient(1000px 700px at 88% 24%, color-mix(in oklab, var(--violet) 8%, transparent), transparent);
+}
+
+.plx.layer{
+  position: absolute; width: 320px; height: 320px;
+  transform: translate3d(0,0,0);
+  opacity: .8;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* 2D flat shapes: square, circle, triangle, ring */
+.plx.sq{ background: var(--paper); border: var(--border); border-radius: 18px; }
+.plx.cr{ background: var(--paper); border: var(--border); border-radius: 999px; }
+.plx.tri{ width: 0; height: 0; border-left: 170px solid transparent; border-right: 170px solid transparent; border-bottom: 270px solid var(--paper); box-shadow: none; }
+.plx.ring{
+  background: conic-gradient(from 0deg, var(--paper) 0 25%, transparent 25% 50%, var(--paper) 50% 75%, transparent 75% 100%);
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+  mask: radial-gradient(circle, transparent 52%, #000 54%);
+  border: var(--border);
+  border-radius: 999px;
+}
+
+/* palette accents per instance */
+.plx.a{ outline: 3px solid color-mix(in oklab, var(--accent) 60%, var(--ink) 20%); }
+.plx.b{ outline: 3px solid color-mix(in oklab, var(--violet) 60%, var(--ink) 20%); }
+.plx.c{ filter: drop-shadow(0 4px 0 var(--ink)); }
+.plx.d{ outline: 3px solid color-mix(in oklab, var(--primary) 60%, var(--ink) 20%); opacity:.6; }
+
+/* ensure content stacks above */
+main, .topbar, .footer{ position: relative; z-index: 1; }
+
+

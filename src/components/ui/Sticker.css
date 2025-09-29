@@ -1,0 +1,20 @@
+.sticker{ display:inline-block; }
+.s-star{
+  background: conic-gradient(from 0deg, var(--accent), var(--primary));
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 52%, transparent 54%),
+                 polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.s-heart{
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  -webkit-mask:
+    radial-gradient(circle at 30% 35%, #000 28%, transparent 29%),
+    radial-gradient(circle at 70% 35%, #000 28%, transparent 29%),
+    linear-gradient(#000 0 0) bottom/100% 58% no-repeat;
+  mask-composite: exclude;
+}
+.s-burst{
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-mask: radial-gradient(circle, #000 62%, transparent 64%),
+                 repeating-conic-gradient(#000 0 6deg, transparent 6deg 12deg);
+}
+

@@ -1,0 +1,156 @@
+.rm-head .muted {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Ensure headings follow theme text color (light/dark) */
+.rm-head .h2,
+.rm-col-head h3,
+.rm-card-head .rm-title {
+  color: var(--text);
+}
+
+/* Filter chips */
+.rm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.rm-chip {
+  /* 2D outlined chips */
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--paper) 70%, transparent);
+  color: var(--text);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 8px 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  transition: transform 0.08s ease, var(--trans);
+  cursor: pointer;
+}
+.rm-chip:hover {
+  transform: translateY(-2px) rotate(-0.4deg);
+}
+.rm-chip.on {
+  background: linear-gradient(#fff0, #fff0), var(--primary);
+  color: #0f1120;
+}
+.rm-chip.clear {
+  background: color-mix(in oklab, var(--paper), var(--accent) 22%);
+}
+
+/* Board (3 columns) */
+.rm-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 960px) {
+  .rm-board { grid-template-columns: repeat(3, 1fr); }
+}
+.rm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rm-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", Inter;
+  font-weight: 800;
+}
+.rm-col-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.rm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: color-mix(in oklab, var(--paper), var(--violet) 28%);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.rm-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* Cards */
+.rm-col-body {
+  display: grid;
+  gap: 10px;
+}
+.rm-card {
+  /* 2D glass card */
+  border: 2px solid var(--ink);
+  border-radius: calc(var(--radius) + 6px);
+  background: color-mix(in oklab, var(--paper) 70%, transparent);
+  box-shadow: 0 6px 0 var(--ink), 0 18px 32px rgba(0,0,0,.14);
+  overflow: hidden;
+  transition: var(--trans);
+  backdrop-filter: blur(6px) saturate(1.05);
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+}
+.rm-card.open {
+  box-shadow: 0 8px 0 var(--ink), 0 24px 42px rgba(0, 0, 0, 0.2),
+    0 0 0 4px color-mix(in oklab, var(--paper), var(--accent) 34%);
+}
+
+.rm-card-head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.rm-title {
+  font-weight: 800;
+}
+.rm-eta {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+.rm-toggle {
+  transition: transform 0.2s ease;
+}
+.rm-card.open .rm-toggle {
+  transform: rotate(90deg);
+}
+
+.rm-card-body {
+  padding: 0 14px 12px;
+  transition: max-height 0.35s ease;
+}
+.rm-detail {
+  margin: 8px 0 6px;
+}
+.rm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--paper) 70%, transparent);
+  box-shadow: 0 4px 0 var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+}

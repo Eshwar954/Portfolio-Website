@@ -1,0 +1,18 @@
+.projects{ display:grid; grid-template-columns: repeat(6, 1fr); gap:18px; margin-top:10px; }
+.project{ grid-column: span 3; min-height: 280px; }
+@media (max-width:950px){ .project{ grid-column: span 6; } }
+.pcard{
+  /* Glass card */
+  background: color-mix(in oklab, var(--paper) 55%, transparent);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: calc(var(--radius) + 6px);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 8px 0 var(--ink), 0 26px 46px rgba(0,0,0,.18);
+  padding: 20px; transition: var(--trans);
+ }
+.pcard:hover{ transform: translateY(-3px); filter: saturate(1.06); }
+.title{ font-family:"Plus Jakarta Sans", Inter; font-weight:800; margin-bottom:4px; }
+.meta{ color: var(--muted); font-size:14px; margin-bottom:8px; }
+
+

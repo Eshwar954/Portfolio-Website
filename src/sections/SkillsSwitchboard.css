@@ -1,0 +1,62 @@
+.switchboard-head .muted { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+
+/* grid inside the full-width tile */
+.switchboard{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1000px){
+  .switchboard{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px){
+  .switchboard{ grid-template-columns: 1fr; }
+}
+
+.sb-group{
+  border: var(--border); border-radius: var(--radius);
+  background: var(--paper);
+  /* slightly softer shadow to reduce clutter */
+  box-shadow: 0 4px 0 var(--ink), 0 12px 26px rgba(0,0,0,.10);
+  padding: 14px; transition: var(--trans);
+}
+
+.sb-title{
+  margin:0 0 8px; font-family:"Plus Jakarta Sans", Inter; font-weight:800; font-size: 16px;
+}
+.sb-chips{ display:flex; flex-wrap:wrap; gap: 8px; }
+
+/* slimmer chip look */
+.skill-chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 7px 11px;
+  border: 2px solid var(--ink);          /* was 3px */
+  border-radius: 999px;
+  background: var(--paper); color: var(--text);
+  box-shadow: 0 3px 0 var(--ink), 0 10px 20px rgba(0,0,0,.08);
+  font-weight:700; letter-spacing:.2px;
+  transition: transform .08s ease, var(--trans);
+  cursor: pointer;
+}
+.skill-chip:hover{ transform: translateY(-2px) rotate(-.4deg); }
+
+.skill-chip .count{
+  min-width: 18px; height: 18px; border-radius: 999px;
+  display:grid; place-items:center;
+  padding: 0 6px; font-size:12px; font-weight:800;
+  border: 2px solid var(--ink);          /* match thinner outline */
+  background: color-mix(in oklab, var(--paper), var(--accent) 18%);
+}
+
+.skill-chip.active{
+  background: linear-gradient(#fff0,#fff0), var(--primary);
+  color: #0f1120;
+  transform: translateY(-2px);
+}
+
+.switchboard-footer{
+  display:flex; align-items:center; gap:12px; margin-top:12px; justify-content:space-between; flex-wrap: wrap;
+}
+.muted{ color: var(--muted); }
+
+/* project highlight/dim rules stay the same */
