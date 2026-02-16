@@ -1,10 +1,60 @@
 const skillGroups = [
-    { title: "Languages", items: ["Java", "C++", "C", "Python", "JavaScript"] },
-    { title: "Web Development", items: ["HTML/CSS", "React", "Node.js", "Streamlit"] },
-    { title: "Backend & Databases", items: ["Express", "MongoDB", "MySQL"] },
-    { title: "Core CS", items: ["DS & Algos", "OOPs", "OS", "DBMS", "Networks"] },
-    { title: "Tools", items: ["Git", "VS Code", "Figma", "PowerBI", "AI Tools", "Google Workspace"] },
-  ];
-  
-  export default skillGroups;
-  
+  {
+    title: "Languages",
+    items: ["Java", "Python", "JavaScript", "C++", "C"]
+  },
+
+  {
+    title: "Frontend",
+    items: ["React", "HTML", "CSS", "Bootstrap"]
+  },
+
+  {
+    title: "Backend",
+    items: [
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "JDBC",
+      "Authentication",
+      "RBAC",
+      "JavaMail"
+    ]
+  },
+
+  {
+    title: "Databases",
+    items: ["MongoDB", "MySQL", "SQL"]
+  },
+
+  {
+    title: "AI / Data",
+    items: [
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "LLM",
+      "Streamlit",
+      "BeautifulSoup",
+      "Feature Engineering"
+    ]
+  },
+
+  {
+    title: "Core Computer Science",
+    items: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Operating Systems",
+      "DBMS",
+      "Computer Networks"
+    ]
+  },
+
+  {
+    title: "Tools & Platforms",
+    items: ["Git", "GitHub", "Postman", "VS Code"]
+  }
+];
+
+export default skillGroups;

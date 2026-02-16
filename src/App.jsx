@@ -8,6 +8,7 @@ import Projects from "./sections/Projects.jsx";
 import Contact from "./sections/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import ParallaxScene from "./components/ParallaxScene.jsx";
+import Publications from "./sections/Publications.jsx";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Contact />           {/* span-6 */}
 
         <Projects />          {/* span-6 */}
+        <Publications />      {/* span-6 */}
         <Roadmap />           {/* span-6 */}
 
       </main>
