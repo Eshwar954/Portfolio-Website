@@ -1,20 +1,18 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-const ThemeCtx = createContext({ night: false, toggle: () => {} });
-export const useTheme = () => useContext(ThemeCtx);
+import React, { useEffect, useMemo, useState } from "react";
+import { ThemeCtx } from "./theme-context.js";
 
 export function ThemeProvider({ children }) {
-  const [night, setNight] = useState(false);
+  const [night, setNight] = useState(() => {
+    const savedTheme = window.localStorage.getItem("theme");
+    if (savedTheme === "dark") return true;
+    if (savedTheme === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
 
   useEffect(() => {
-    try {
-      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        setNight(true);
-      }
-    } catch {}
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", night ? "dark" : "light");
+    const theme = night ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    window.localStorage.setItem("theme", theme);
   }, [night]);
 
   const value = useMemo(() => ({ night, toggle: () => setNight((v) => !v) }), [night]);

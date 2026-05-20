@@ -9,11 +9,43 @@
     radial-gradient(1000px 700px at 88% 24%, color-mix(in oklab, var(--violet) 8%, transparent), transparent);
 }
 
+@media (max-width: 768px) {
+  .parallax-scene {
+    background:
+      linear-gradient(0deg, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(800px 500px at 15% 25%, color-mix(in oklab, var(--accent) 6%, transparent), transparent),
+      radial-gradient(600px 400px at 85% 30%, color-mix(in oklab, var(--violet) 5%, transparent), transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .parallax-scene {
+    background:
+      linear-gradient(0deg, color-mix(in oklab, var(--ink) 3%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, color-mix(in oklab, var(--ink) 3%, transparent) 1px, transparent 1px) 0 0 / 22px 22px;
+  }
+}
+
 .plx.layer{
   position: absolute; width: 320px; height: 320px;
   transform: translate3d(0,0,0);
   opacity: .8;
   box-shadow: 0 4px 0 var(--ink);
+}
+
+@media (max-width: 768px) {
+  .plx.layer {
+    width: 200px;
+    height: 200px;
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 640px) {
+  .plx.layer {
+    display: none;
+  }
 }
 
 /* 2D flat shapes: square, circle, triangle, ring */

@@ -1,4 +1,4 @@
-.switchboard-head .muted { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.switchboard-head .muted { color: var(--muted); font-size: clamp(12px, 2vw, 14px); margin: 4px 0 0; }
 
 /* grid inside the full-width tile */
 .switchboard{
@@ -7,10 +7,13 @@
   gap: 16px;
 }
 @media (max-width: 1000px){
-  .switchboard{ grid-template-columns: repeat(2, 1fr); }
+  .switchboard{ grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (max-width: 768px){
+  .switchboard{ grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
 @media (max-width: 640px){
-  .switchboard{ grid-template-columns: 1fr; }
+  .switchboard{ grid-template-columns: 1fr; gap: 10px; }
 }
 
 .sb-group{
@@ -18,11 +21,16 @@
   background: var(--paper);
   /* slightly softer shadow to reduce clutter */
   box-shadow: 0 4px 0 var(--ink), 0 12px 26px rgba(0,0,0,.10);
-  padding: 14px; transition: var(--trans);
+  padding: 14px; transition: all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.sb-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink), 0 16px 32px rgba(0,0,0,.14);
 }
 
 .sb-title{
-  margin:0 0 8px; font-family:"Plus Jakarta Sans", Inter; font-weight:800; font-size: 16px;
+  margin:0 0 8px; font-family:"Plus Jakarta Sans", Inter; font-weight:800; font-size: clamp(14px, 3vw, 16px);
 }
 .sb-chips{ display:flex; flex-wrap:wrap; gap: 8px; }
 
@@ -34,16 +42,18 @@
   border-radius: 999px;
   background: var(--paper); color: var(--text);
   box-shadow: 0 3px 0 var(--ink), 0 10px 20px rgba(0,0,0,.08);
-  font-weight:700; letter-spacing:.2px;
-  transition: transform .08s ease, var(--trans);
-  cursor: pointer;
+  font-weight:700; letter-spacing:.2px; font-size: clamp(12px, 2vw, 13px);
+  transition: all .12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer; touch-action: manipulation;
+  will-change: transform;
 }
-.skill-chip:hover{ transform: translateY(-2px) rotate(-.4deg); }
+.skill-chip:hover{ transform: translateY(-2px) rotate(-.4deg) scale(1.05); }
+.skill-chip:active{ transform: translateY(-1px) scale(0.97); }
 
 .skill-chip .count{
   min-width: 18px; height: 18px; border-radius: 999px;
   display:grid; place-items:center;
-  padding: 0 6px; font-size:12px; font-weight:800;
+  padding: 0 6px; font-size:11px; font-weight:800;
   border: 2px solid var(--ink);          /* match thinner outline */
   background: color-mix(in oklab, var(--paper), var(--accent) 18%);
 }
@@ -57,6 +67,6 @@
 .switchboard-footer{
   display:flex; align-items:center; gap:12px; margin-top:12px; justify-content:space-between; flex-wrap: wrap;
 }
-.muted{ color: var(--muted); }
+.muted{ color: var(--muted); font-size: clamp(12px, 2vw, 13px); }
 
 /* project highlight/dim rules stay the same */

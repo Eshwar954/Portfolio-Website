@@ -4,25 +4,53 @@ import Button from "../components/ui/Button.jsx";
 import Sticker from "../components/ui/Sticker.jsx";
 import useReveal from "../lib/useReveal.js";
 
+const formEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+
 export default function Contact() {
   useReveal();
 
-  const [status, setStatus] = useState("idle"); 
-  // idle | sending | success
+  const [status, setStatus] = useState("idle");
+  const [feedback, setFeedback] = useState("");
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault();
+    setFeedback("");
+
+    if (!formEndpoint) {
+      setStatus("error");
+      setFeedback("Contact form is not configured yet. Add your form endpoint to the .env file.");
+      return;
+    }
+
     setStatus("sending");
 
-    // Simulate sending (replace later with EmailJS/Formspree if needed)
-    setTimeout(() => {
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(formEndpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Request failed");
+      }
+
       setStatus("success");
-      e.target.reset();
-    }, 1000);
+      setFeedback("Message sent successfully. I'll get back to you soon.");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setFeedback("Couldn't send the message right now. Please try again in a moment.");
+    }
   }
 
   return (
-    <section id="contact" className="tile card span-4 reveal">
+    <section id="contact" className="tile card span-2 reveal">
       <h2 className="h2">
         Contact <Sticker type="heart" size={14} />
       </h2>
@@ -58,9 +86,9 @@ export default function Contact() {
         </div>
       </form>
 
-      {status === "success" && (
-        <p className="success-msg">
-          Message sent successfully. I’ll get back to you soon.
+      {feedback && (
+        <p className={status === "error" ? "error-msg" : "success-msg"}>
+          {feedback}
         </p>
       )}
 

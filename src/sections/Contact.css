@@ -1,16 +1,34 @@
 .form{ display:grid; grid-template-columns: repeat(2,1fr); gap:10px; }
-.form label{ display:flex; flex-direction:column; gap:6px; font-weight:600; }
+.form label{ display:flex; flex-direction:column; gap:6px; font-weight:600; font-size: clamp(13px, 2vw, 14px); }
 .form label.full{ grid-column: span 2; }
 input, textarea{
-  border: var(--border); border-radius: 12px; padding: 10px 12px; background: var(--paper); color: var(--text);
-  box-shadow: var(--shadow); transition: var(--trans);
+  border: var(--border); border-radius: 12px; padding: 12px; background: var(--paper); color: var(--text);
+  box-shadow: var(--shadow); transition: all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-size: 16px; font-family: inherit; min-height: 44px;
 }
 input:focus-visible, textarea:focus-visible{ outline: none; box-shadow: var(--ring); }
+textarea { min-height: 120px; resize: vertical; }
 
-/* two-column layout for contact */
-/* compact form for bento span-3 */
-.form.compact{ grid-template-columns: 1fr 1fr; }
-@media (max-width: 600px){ .form.compact{ grid-template-columns: 1fr; } }
+.form.compact{ grid-template-columns: 1fr; }
+.form.compact label.full { grid-column: span 1; }
+@media (max-width: 640px){ 
+  .form{ grid-template-columns: 1fr; gap: 8px; }
+  .form label.full{ grid-column: span 1; }
+  input, textarea { padding: 10px; }
+}
 .avail{ margin: 8px 0 0; padding-left: 16px; }
-.avail li{ margin: 4px 0; }
+.avail li{ margin: 4px 0; font-size: clamp(13px, 2vw, 14px); }
+.success-msg,
+.error-msg{
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.success-msg{
+  color: #1b7f3b;
+}
+
+.error-msg{
+  color: #c0392b;
+}
 

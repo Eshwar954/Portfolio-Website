@@ -1,2 +1,36 @@
 /* Uses variables from theme.css + layout.css (nav styles already there) */
-.toggle-label{ font-weight:700; }
+.topbar-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.toggle-label{ font-weight:700; letter-spacing: 0.3px; }
+
+@media (max-width: 768px) {
+  .toggle-label { display: none; }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .nav{
+    display:flex;
+    width:100%;
+    overflow-x:auto;
+    padding-bottom:2px;
+    scrollbar-width:none;
+  }
+
+  .nav::-webkit-scrollbar{
+    display:none;
+  }
+
+  .brand{
+    align-self:flex-start;
+  }
+}
