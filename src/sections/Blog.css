@@ -2,6 +2,11 @@
   padding: 105px 0 42px;
   border-top: 1px solid var(--line);
 }
+.projects-page-grid .blog-section--full {
+  grid-column: 1 / -1;
+  padding-top: 24px;
+  border-top: 0;
+}
 .blog-section .section-intro {
   margin-bottom: 35px;
 }
@@ -77,8 +82,9 @@
 }
 .blog-card h3 {
   margin: 30px 0 11px;
+  color: var(--text);
   font-size: 21px;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   line-height: 1.1;
 }
 .blog-card p {

@@ -5,19 +5,38 @@ import useReveal from "../lib/useReveal.js";
 import Button from "../components/ui/Button.jsx";
 import { ArrowUpRight } from "lucide-react";
 
-export default function Projects() {
+export default function Projects({ limit, variant = "preview", onViewAll }) {
   useReveal();
 
+  const visibleProjects = typeof limit === "number" ? projects.slice(0, limit) : projects;
+  const hasMoreProjects = visibleProjects.length < projects.length;
+  const headingLabel = variant === "full"
+    ? `All work / 01-${String(projects.length).padStart(2, "0")}`
+    : "Selected work / 01-05";
+
   return (
-    <section id="projects" className="reveal">
+    <section id="projects" className={`reveal projects-section projects-section--${variant}`}>
       <div className="projects-heading">
         <div>
-          <p className="eyebrow">Selected work / 01—07</p>
-          <h2 className="display-heading">Things I&apos;ve built.</h2>
+          <p className="eyebrow">{headingLabel}</p>
+          <h2 className="display-heading">
+            {variant === "full" ? "All projects." : "Things I've built."}
+          </h2>
         </div>
+        {hasMoreProjects && (
+          <Button
+            href="/projects"
+            onClick={(event) => {
+              event.preventDefault();
+              onViewAll?.();
+            }}
+          >
+            View all projects <ArrowUpRight size={15} />
+          </Button>
+        )}
       </div>
       <div id="projectsGrid" className="projects">
-        {projects.map((p) => {
+        {visibleProjects.map((p) => {
           const liveLinks = (p.links || []).filter((link) => link.href && link.href !== "#");
           const hasPendingLinks = (p.links || []).some((link) => !link.href || link.href === "#");
 

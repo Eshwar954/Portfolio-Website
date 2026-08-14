@@ -1,5 +1,7 @@
 #contact {
   align-self: start;
+  grid-column: 3;
+  grid-row: 1 / span 2;
   padding: 30px;
   border-radius: 20px;
   background: var(--primary);
@@ -92,4 +94,15 @@
   margin: 13px 0 0;
   color: #fffdf8;
   font-size: 12px;
+}
+@media (max-width: 1040px) and (min-width: 801px) {
+  #contact {
+    grid-column: 2;
+  }
+}
+@media (max-width: 800px) {
+  #contact {
+    grid-column: auto;
+    grid-row: auto;
+  }
 }
