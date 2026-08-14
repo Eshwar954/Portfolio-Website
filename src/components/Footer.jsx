@@ -5,7 +5,8 @@ export default function Footer() {
   return (
     <footer className="footer site-footer">
       <div className="container">
-        <p>Built by Eshwar with React and a lot of backend bias.</p>
+        <p>@{new Date().getFullYear},India<span className="footer-mark">Eshwar.</span></p>
+        <p></p>
       </div>
     </footer>
   );

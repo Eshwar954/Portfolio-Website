@@ -1,23 +1,26 @@
-.site-footer {
-  border-top: var(--border);
-  margin-top: auto;
-  background: color-mix(in oklab, var(--bg) 98%, transparent);
-  backdrop-filter: blur(4px);
+.footer {
+  padding: 24px 0 44px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
 }
-
-.site-footer .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: clamp(18px, 4vw, 24px);
-  font-size: clamp(12px, 2vw, 14px);
+.footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
 }
-
-.site-footer p{
-  margin:0;
+.footer p {
+  margin: 0;
 }
-
-@media (max-width: 640px) {
-  .site-footer {
-    border-top-width: 2px;
+.footer-mark {
+  color: var(--primary);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+@media (max-width: 560px) {
+  .footer .container {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

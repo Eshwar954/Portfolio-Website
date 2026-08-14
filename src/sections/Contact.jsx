@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Contact.css";
 import Button from "../components/ui/Button.jsx";
-import Sticker from "../components/ui/Sticker.jsx";
+import { ArrowUpRight, Mail } from "lucide-react";
 import useReveal from "../lib/useReveal.js";
 
 const formEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
@@ -50,10 +50,9 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="tile card span-2 reveal">
-      <h2 className="h2">
-        Contact <Sticker type="heart" size={14} />
-      </h2>
+    <section id="contact" className="reveal">
+      <p className="eyebrow"><Mail size={14} /> Contact</p>
+      <h2 className="h2">Have a good<br />idea? Let&apos;s talk.</h2>
 
       <p className="p">
         Email is best. Open to full-stack/backend opportunities, internships, and meaningful collaborations.
@@ -92,9 +91,9 @@ export default function Contact() {
         </p>
       )}
 
-      <div className="actions" style={{ marginTop: 12 }}>
+      <div className="contact-links">
         <Button href="mailto:eshwarsaikandimalla@gmail.com">
-          Email
+          Email <ArrowUpRight size={14} />
         </Button>
         <Button href="tel:+919100246079">
           Call

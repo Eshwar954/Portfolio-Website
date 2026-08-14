@@ -2,12 +2,6 @@ import React from "react";
 import useParallax from "../lib/useParallax.js";
 import "./ParallaxScene.css";
 
-/**
- * ParallaxScene (2D)
- * Props:
- * - strength: number (parallax intensity)
- * - layers: array of { cls, depth, rotate, style } to customize shapes
- */
 export default function ParallaxScene({ children, strength = 1, layers }) {
   const ref = useParallax({ strength });
 
